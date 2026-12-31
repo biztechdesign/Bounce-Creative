@@ -139,6 +139,20 @@ has no logo glyphs, and substituting generic shapes would misrepresent the platf
 ### Breakpoints
 `1180px` · `900px` · `560px`
 
+### Responsive rule (mandatory)
+
+**Every page and component must be 100% responsive and display properly on every screen
+size, with no overlap and nothing broken.** A page is not finished until it passes this check:
+
+- Test at **320, 360, 390, 480, 640, 768, 900, 1024, 1180 and 1440px**, by looking at the
+  page as well as measuring it.
+- No sideways page scroll at any width. A wide table fits, stacks into labelled rows, or
+  scrolls inside its own area.
+- Nothing overlaps: text, badges, buttons, side columns and the content beside them.
+- No text is cut off, and nothing runs outside its box, including long names and large prices.
+- Check every state, not only the first view: errors, disabled fields, messages, open panels.
+- Tap targets are at least 24 x 24px, and text contrast meets WCAG 2.2 AA.
+
 ---
 
 ## 4. The anti-card rules

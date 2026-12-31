@@ -233,3 +233,27 @@
 /* Spin card: the prize rules (client round 3). */
 .spin__rules{ margin:10px 0 0; padding-left:18px; display:grid; gap:4px; font-size:var(--t-cap); color:var(--forest-mid); }
 .spin__rules b{ color:var(--forest); }
+
+/* Orders table: view icon (My credit). */
+.acct-ico{ display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; color:var(--forest); }
+.acct-ico:hover{ color:var(--coral-text); }
+/* Eight columns: tighter on tablets so every column shows; if it still cannot
+   fit, the table scrolls inside its own area, never the page. */
+.acct-scroll{ overflow-x:auto; }
+.acct__main > .acct-sec:has(.acct-scroll){ min-width:0; }
+.acct__main:has(.acct-scroll){ grid-template-columns:minmax(0,1fr); }
+@media (min-width:641px) and (max-width:1180px){
+  .acct-scroll .acct-table :is(th, td){ padding-inline:5px; }
+  .acct-scroll .acct-table th{ letter-spacing:.02em; }
+  .acct-scroll .acct-table :is(th, td):first-child{ padding-left:0; }
+  .acct-scroll .acct-table :is(th, td):last-child{ padding-right:0; }
+}
+/* Money sizes to its own box, so a six-figure limit still fits. */
+.acct__main:has(.acct-scroll) .stat{ container-type:inline-size; }
+.acct__main:has(.acct-scroll) .stat__v{ font-size:min(var(--d-2), 17cqi); }
+/* The side column never grows over the page beside it (My credit). */
+.acct__side:has(.acct-nav--edge){ grid-template-columns:minmax(0,1fr); }
+.acct__side:has(.acct-nav--edge) .recent__acts{ flex-wrap:wrap; }
+.acct__side:has(.acct-nav--edge) .recent__acts .btn{ flex:1 1 auto; }
+/* Border drawn outside the box, as on the live site, so the active item cannot cover it (My credit). */
+.acct-nav--edge{ box-shadow:0 0 0 1px var(--line); }
