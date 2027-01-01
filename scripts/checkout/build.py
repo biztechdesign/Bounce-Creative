@@ -329,8 +329,7 @@ def summary(credit=""):
               <div><dt>Cart Subtotal</dt><dd>{money(sub)}</dd></div>
               <div><dt>Shipping <small>- 3 - 5 days</small></dt><dd>{money(SHIPPING)}</dd></div>
               <div><dt>Tax</dt><dd>{money(tax)}</dd></div>
-              <div class="cotot__g"><dt>Order Total Incl. Tax</dt><dd>{total}</dd></div>
-              <div class="cotot__g"><dt>Order total</dt><dd>{total}</dd></div>{credit}
+              <div class="cotot__g"><dt>Order Total Incl. Tax</dt><dd>{total}</dd></div>{credit}
             </dl>
           </section>
 
