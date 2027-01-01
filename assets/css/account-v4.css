@@ -282,10 +282,14 @@
 .crdlg .crpay__opt{ padding:14px; background:var(--white); border:1px solid var(--line); }
 .crpay__opt:has(:checked){ border-color:var(--forest); }
 .crpay__orders{ margin-top:12px; background:var(--white); border:1px solid var(--line); }
-.crpay__orders[hidden]{ display:none; }
 .crdlg .crpay__order{ padding:12px 14px; }
+/* Full payment: the list is for reading only. */
+.crpay__order:has(input:disabled){ cursor:default; }
+.crpay__order input[hidden]{ display:none; }
+.crdlg .crpay .coerr{ margin-top:8px; }
 .crpay__order + .crpay__order{ border-top:1px solid var(--line); }
-.crpay__order span{ flex:1 1 auto; min-width:0; font-size:var(--t-ui); }
+.crpay__order span{ flex:1 1 auto; min-width:0; font-weight:800; }
+.crpay__order small{ display:block; font-size:var(--t-cap); font-weight:400; color:var(--forest-mid); }
 .crpay__order b{ flex:0 0 auto; font-variant-numeric:tabular-nums; }
 @media (max-width:479px){ .crpay__opts{ grid-template-columns:minmax(0,1fr); gap:8px; } }
 .crdlg__done{ display:flex; align-items:flex-start; gap:12px; padding:18px 20px; background:var(--sage-green); font-size:var(--t-ui); }
@@ -302,10 +306,11 @@
 /* Pay now, desktop: what to pay and how to pay side by side, amount and button
    in one row below. Under 900px it stays in one column. */
 @media (min-width:900px){
-  .crdlg:has(.crdlg__foot){ width:min(1000px, calc(100vw - 64px)); scroll-padding-bottom:90px; }
+  /* Left column wide enough to keep each option on one line on a laptop. */
+  .crdlg:has(.crdlg__foot){ --crpay-cols:minmax(min(468px,55%),1fr) minmax(0,1fr); width:min(1160px, calc(100vw - 32px)); scroll-padding-bottom:90px; }
   .crdlg:has(.crdlg__foot):has(.crdlg__done:not([hidden])){ width:560px; }
-  .crdlg__fields:has(.crdlg__foot){ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:16px 32px; align-items:start; }
+  .crdlg__fields:has(.crdlg__foot){ grid-template-columns:var(--crpay-cols); gap:16px 32px; align-items:start; }
   .crdlg__fields:has(.crdlg__foot) > .coerr{ grid-column:2; }
-  .crdlg__foot{ grid-column:1 / -1; grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:center; gap:32px; padding-bottom:0; }
+  .crdlg__foot{ grid-column:1 / -1; grid-template-columns:var(--crpay-cols); align-items:center; gap:32px; padding-bottom:0; }
   .crdlg__foot .crdlg__due{ justify-content:flex-start; }
 }

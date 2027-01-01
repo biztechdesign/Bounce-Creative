@@ -16,12 +16,13 @@
     var form = dlg.querySelector('form');
     var fields = dlg.querySelector('[data-credit-fields]');
     var done = dlg.querySelector('[data-credit-done]');
-    var err = dlg.querySelector('.coerr');
+    var err = dlg.querySelector('.coerr:not([data-pay-orders-err])');
     // Pay now only: the payment cards, as on checkout.
     var cards = [].slice.call(form.querySelectorAll('[data-pay]'));
     var card = form.querySelector('[data-stripe-card]');
     var go = form.querySelector('[data-pay-go]');
-    var orders = form.querySelector('[data-pay-orders]');
+    var orders = [].slice.call(form.querySelectorAll('[name="pay-order"]'));
+    var ordersErr = form.querySelector('[data-pay-orders-err]');
 
     function inputs() {
       return [].filter.call(form.querySelectorAll('[required]'), function (i) { return !i.closest('[hidden]'); });
@@ -43,13 +44,16 @@
       if (card) card.hidden = !form.querySelector('[name="stripe-method"][value="card"]').checked;
       // A bank transfer is made outside the site, so the button confirms it instead.
       if (go) {
-        // Full payment, or the one order chosen.
+        // Full payment lists every order, with nothing to tick. Pay by order adds up the ticked ones.
         var full = form.querySelector('[name="pay-scope"][value="full"]');
-        var paying = full.checked ? full : form.querySelector('[name="pay-order"]:checked');
-        var amount = paying.getAttribute('data-amount');
-        orders.hidden = full.checked;
+        orders.forEach(function (o) { o.hidden = o.disabled = full.checked; });
+        var paying = orders.filter(function (o) { return full.checked || o.checked; });
+        var amount = '£' + paying.reduce(function (sum, o) { return sum + Number(o.getAttribute('data-amount')); }, 0)
+          .toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         [].forEach.call(form.querySelectorAll('[data-pay-amount]'), function (n) { n.textContent = amount; });
-        form.querySelector('[data-pay-ref]').textContent = paying.getAttribute('data-ref');
+        form.querySelector('[data-pay-ref]').textContent = full.checked ? full.getAttribute('data-ref') :
+          paying.map(function (o) { return o.value; }).join(', ') || '-';
+        ordersErr.hidden = true;
         go.textContent = form.querySelector('[value="banktransfer"]').checked ? go.getAttribute('data-bank-label') : 'Pay ' + amount;
       }
       clear();
@@ -64,13 +68,16 @@
     });
 
     form.addEventListener('change', function (e) {
-      if (e.target.type === 'radio') method();
+      if (e.target.type === 'radio' || e.target.name === 'pay-order') method();
     });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var wrong = inputs().filter(function (i) { mark(i, bad(i)); return bad(i); });
       err.hidden = !wrong.length;
+      // Pay by order needs at least one order ticked.
+      var none = ordersErr && !orders[0].disabled && !orders.some(function (o) { return o.checked; });
+      if (none) { ordersErr.hidden = false; orders[0].focus(); return; }
       if (wrong.length) { wrong[0].focus(); return; }
       fields.hidden = true;
       done.hidden = false;

@@ -125,19 +125,22 @@ def popup(pid, title, fields, done_t, done_p, note=""):
 
 
 def pay_scope(due):
-    """Full payment, or one order at a time. Oldest order first, as it is due first."""
+    """Full payment, or the orders ticked. Oldest order first, as it is due first.
+
+    One list for both: full payment shows it without the checkboxes."""
     orders = "".join(f"""
-                    <label class="paym__t crpay__order"><input type="radio" name="pay-order" value="{o["id"]}" data-amount="{money(o["total"])}" data-ref="{o["id"]}"{" checked" if i == 0 else ""}>
+                    <label class="cocheck crpay__order"><input type="checkbox" name="pay-order" value="{o["id"]}" data-amount="{o["total"]:.2f}"{" checked" if i == 0 else ""} disabled hidden>
                       <span>Order {o["id"]} <small>{o["date"]}</small></span><b>{money(o["total"])}</b></label>"""
                      for i, o in enumerate(reversed(ORDERS)))
     return f"""                <fieldset class="crpay">
                   <legend class="co__h">What would you like to pay?</legend>
                   <div class="crpay__opts">
-                    <label class="paym__t crpay__opt"><input type="radio" name="pay-scope" value="full" data-amount="{money(due)}" data-ref="{checkout.BANK_UK[5][1]}" checked><span>Full payment <small>All {len(ORDERS)} unpaid orders</small></span></label>
-                    <label class="paym__t crpay__opt"><input type="radio" name="pay-scope" value="order"><span>Pay by order <small>Choose one order</small></span></label>
+                    <label class="paym__t crpay__opt"><input type="radio" name="pay-scope" value="full" data-ref="{checkout.BANK_UK[5][1]}" checked><span>Full payment <small>All {len(ORDERS)} unpaid orders</small></span></label>
+                    <label class="paym__t crpay__opt"><input type="radio" name="pay-scope" value="order"><span>Pay by order <small>Choose one or more orders</small></span></label>
                   </div>
-                  <div class="crpay__orders" role="radiogroup" aria-label="Choose an order to pay" data-pay-orders hidden>{orders}
+                  <div class="crpay__orders" role="group" aria-label="Unpaid orders" data-pay-orders>{orders}
                   </div>
+                  <span class="coerr" role="alert" data-pay-orders-err hidden>Please choose at least one order.</span>
                 </fieldset>
 """
 
@@ -226,9 +229,9 @@ def credit_page():
         ('<nav class="acct-nav"', '<nav class="acct-nav acct-nav--edge"'),
         ('<link rel="stylesheet" href="assets/css/account-v4.css?v=6">',
          '<link rel="stylesheet" href="assets/css/checkout-v4.css?v=12">\n'
-         '<link rel="stylesheet" href="assets/css/account-v4.css?v=13">'),
+         '<link rel="stylesheet" href="assets/css/account-v4.css?v=15">'),
         ('<script src="assets/js/account-v4.js?v=3"></script>',
-         '<script src="assets/js/account-v4.js?v=3"></script>\n<script src="assets/js/credit-v4.js?v=4"></script>'),
+         '<script src="assets/js/account-v4.js?v=3"></script>\n<script src="assets/js/credit-v4.js?v=5"></script>'),
     ]:
         assert html.count(old) == 1, old
         html = html.replace(old, new)
