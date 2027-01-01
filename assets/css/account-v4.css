@@ -257,3 +257,55 @@
 .acct__side:has(.acct-nav--edge) .recent__acts .btn{ flex:1 1 auto; }
 /* Border drawn outside the box, as on the live site, so the active item cannot cover it (My credit). */
 .acct-nav--edge{ box-shadow:0 0 0 1px var(--line); }
+
+/* ---------- My credit: pay and buy ---------- */
+.cract{ display:flex; flex-wrap:wrap; gap:12px; }
+@media (max-width:480px){ .cract .btn{ flex:1 1 130px; } }
+/* Popups: the site's .qmodal, with the checkout's card fields inside. */
+.crdlg{ margin:auto; max-height:calc(100dvh - 32px); }
+.crdlg__fields{ display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.crdlg__fields[hidden], .crdlg__done[hidden]{ display:none; }
+.crdlg .btn{ width:100%; min-height:52px; font-size:var(--t-ui); }
+.crdlg .coerr{ margin-top:0; }
+.crdlg .qfield .coerr{ margin-top:6px; }
+.crdlg .stripe__in:has([aria-invalid="true"]){ border-color:var(--coral-text); }
+.crdlg__due{ display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 16px; margin:0; }
+.crdlg__due dt{ font-size:var(--t-ui); font-weight:700; }
+.crdlg__due dd{ margin:0; font-family:var(--f-display); font-size:var(--h-sub); font-weight:700; line-height:1.2; font-variant-numeric:tabular-nums; }
+/* Amount and button stay in view while the rest scrolls. */
+.crdlg:has(.crdlg__foot){ scroll-padding-bottom:140px; }
+.crdlg__foot{ position:sticky; bottom:0; z-index:2; display:grid; gap:12px; padding:14px 0; background:var(--oat); border-top:1px solid var(--line-input); }
+/* Full payment, or pay by order. */
+.crpay{ min-width:0; margin:0; padding:0; border:0; }
+.crpay legend{ padding:0; }
+.crpay__opts{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.crdlg .crpay__opt{ padding:14px; background:var(--white); border:1px solid var(--line); }
+.crpay__opt:has(:checked){ border-color:var(--forest); }
+.crpay__orders{ margin-top:12px; background:var(--white); border:1px solid var(--line); }
+.crpay__orders[hidden]{ display:none; }
+.crdlg .crpay__order{ padding:12px 14px; }
+.crpay__order + .crpay__order{ border-top:1px solid var(--line); }
+.crpay__order span{ flex:1 1 auto; min-width:0; font-size:var(--t-ui); }
+.crpay__order b{ flex:0 0 auto; font-variant-numeric:tabular-nums; }
+@media (max-width:479px){ .crpay__opts{ grid-template-columns:minmax(0,1fr); gap:8px; } }
+.crdlg__done{ display:flex; align-items:flex-start; gap:12px; padding:18px 20px; background:var(--sage-green); font-size:var(--t-ui); }
+.crdlg__done:focus{ outline:none; }
+.crdlg__done .ic{ flex:0 0 22px; margin-top:2px; color:var(--green-text); }
+.crdlg__done-t{ margin-bottom:4px; font-family:var(--f-display); font-size:var(--t-lead); font-weight:700; line-height:1.4; }
+.crdlg__note{ font-size:var(--t-cap); line-height:1.6; color:var(--forest-mid); }
+/* Small phones: less padding, so the card fields keep their full width. */
+@media (max-width:389px){
+  .crdlg .qmodal__form{ padding:16px 12px; }
+  .crdlg .paym{ padding:12px 8px; }
+  .crdlg :is(.stripe__t, .stripe__body){ padding-inline:10px; }
+}
+/* Pay now, desktop: what to pay and how to pay side by side, amount and button
+   in one row below. Under 900px it stays in one column. */
+@media (min-width:900px){
+  .crdlg:has(.crdlg__foot){ width:min(1000px, calc(100vw - 64px)); scroll-padding-bottom:90px; }
+  .crdlg:has(.crdlg__foot):has(.crdlg__done:not([hidden])){ width:560px; }
+  .crdlg__fields:has(.crdlg__foot){ grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:16px 32px; align-items:start; }
+  .crdlg__fields:has(.crdlg__foot) > .coerr{ grid-column:2; }
+  .crdlg__foot{ grid-column:1 / -1; grid-template-columns:minmax(0,5fr) minmax(0,6fr); align-items:center; gap:32px; padding-bottom:0; }
+  .crdlg__foot .crdlg__due{ justify-content:flex-start; }
+}

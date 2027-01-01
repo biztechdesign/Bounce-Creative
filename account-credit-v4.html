@@ -11,7 +11,8 @@
 <link rel="stylesheet" href="assets/css/style-v4.css?v=122">
 <link rel="stylesheet" href="assets/css/list-v4.css?v=40">
 <link rel="stylesheet" href="assets/css/pdp-v4.css?v=72">
-<link rel="stylesheet" href="assets/css/account-v4.css?v=9">
+<link rel="stylesheet" href="assets/css/checkout-v4.css?v=12">
+<link rel="stylesheet" href="assets/css/account-v4.css?v=13">
 <link rel="stylesheet" href="assets/css/mega-v4.css?v=6">
 <script>document.documentElement.className += " js";</script>
 </head>
@@ -1760,6 +1761,11 @@
             </article>
           </div>
 
+          <div class="cract">
+            <button class="btn btn--solid btn--sm" type="button" data-credit-open="pay-credit">Pay now</button>
+            <button class="btn btn--outline btn--sm" type="button" data-credit-open="request-credit">Request credit</button>
+          </div>
+
           <section class="acct-sec" aria-labelledby="co-h">
             <div class="acct-sec__head">
               <h2 id="co-h">Credit orders</h2>
@@ -1817,6 +1823,151 @@
               </tbody>
             </table></div>
           </section>
+
+          <section class="acct-sec" aria-labelledby="ph-h">
+            <div class="acct-sec__head">
+              <h2 id="ph-h">Payment history</h2>
+            </div>
+            <div class="acct-scroll"><table class="acct-table">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Order #</th>
+                  <th scope="col">Payment method</th>
+                  <th scope="col">Amount paid</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Date">12/12/2026</td>
+                  <td data-label="Time">11:20</td>
+                  <td data-label="Order #"><b>000000728</b></td>
+                  <td data-label="Payment method">Pay by Card</td>
+                  <td data-label="Amount paid"><b>&pound;864.00</b></td>
+                  <td data-label="Status"><span class="status status--ok"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg>Paid</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Date">27/11/2026</td>
+                  <td data-label="Time">09:45</td>
+                  <td data-label="Order #"><b>000000715</b></td>
+                  <td data-label="Payment method">Bank Transfer Payment</td>
+                  <td data-label="Amount paid"><b>&pound;1,320.50</b></td>
+                  <td data-label="Status"><span class="status status--ok"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg>Paid</span></td>
+                </tr>
+                <tr>
+                  <td data-label="Date">05/11/2026</td>
+                  <td data-label="Time">15:10</td>
+                  <td data-label="Order #"><b>000000702</b></td>
+                  <td data-label="Payment method">Pay By Bank App</td>
+                  <td data-label="Amount paid"><b>&pound;492.30</b></td>
+                  <td data-label="Status"><span class="status status--ok"><svg class="ic" width="13" height="13" aria-hidden="true"><use href="#i-check"/></svg>Paid</span></td>
+                </tr>
+              </tbody>
+            </table></div>
+          </section>
+
+          <dialog class="qmodal crdlg" id="pay-credit" aria-labelledby="pay-credit-t">
+            <form class="qmodal__form" novalidate>
+              <div class="qmodal__head">
+                <h2 class="qmodal__t" id="pay-credit-t">Pay now</h2>
+                <button class="qmodal__x" type="button" data-credit-close aria-label="Close"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+              <div class="crdlg__fields" data-credit-fields>
+                <fieldset class="crpay">
+                  <legend class="co__h">What would you like to pay?</legend>
+                  <div class="crpay__opts">
+                    <label class="paym__t crpay__opt"><input type="radio" name="pay-scope" value="full" data-amount="&pound;3,000.00" data-ref="[Order number]" checked><span>Full payment <small>All 3 unpaid orders</small></span></label>
+                    <label class="paym__t crpay__opt"><input type="radio" name="pay-scope" value="order"><span>Pay by order <small>Choose one order</small></span></label>
+                  </div>
+                  <div class="crpay__orders" role="radiogroup" aria-label="Choose an order to pay" data-pay-orders hidden>
+                    <label class="paym__t crpay__order"><input type="radio" name="pay-order" value="000000739" data-amount="&pound;675.50" data-ref="000000739" checked>
+                      <span>Order 000000739 <small>07/12/2026</small></span><b>&pound;675.50</b></label>
+                    <label class="paym__t crpay__order"><input type="radio" name="pay-order" value="000000740" data-amount="&pound;1,078.90" data-ref="000000740">
+                      <span>Order 000000740 <small>15/12/2026</small></span><b>&pound;1,078.90</b></label>
+                    <label class="paym__t crpay__order"><input type="radio" name="pay-order" value="000000741" data-amount="&pound;1,245.60" data-ref="000000741">
+                      <span>Order 000000741 <small>28/12/2026</small></span><b>&pound;1,245.60</b></label>
+                  </div>
+                </fieldset>
+                <div>
+                  <h3 class="co__h">Payment Method</h3>
+          <!-- ============ PAY BY CARD: as live ============ -->
+          <div class="paym is-active" data-pay>
+            <label class="paym__t"><input type="radio" name="payment" value="stripe_payments" checked><span>Pay by Card</span></label>
+            <div class="paym__body" data-pay-body>
+                <div class="stripe" data-stripe>
+                  <div class="stripe__row">
+                    <label class="stripe__t"><input type="radio" name="stripe-method" value="card" checked><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1H0V4Zm0 3h16v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V7Zm3 3v1.5h3V10H3Z"/></svg><span>Card</span></label>
+                    <div class="stripe__body" data-stripe-card>
+                      <div class="stripe__grid">
+                        <label class="stripe__f stripe__f--num"><span>Card number</span>
+                          <span class="stripe__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="1234 1234 1234 1234" required><span class="stripe__brands" aria-hidden="true">
+                          <svg width="26" height="17" viewBox="0 0 26 17"><rect width="26" height="17" rx="2" fill="#00579F"/><text x="13" y="11.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="700" font-style="italic" fill="#fff">VISA</text></svg>
+                          <svg width="26" height="17" viewBox="0 0 26 17"><rect width="26" height="17" rx="2" fill="#252525"/><circle cx="10" cy="8.5" r="5" fill="#EB001B"/><circle cx="16" cy="8.5" r="5" fill="#F79E1B" fill-opacity=".9"/></svg>
+                          <svg width="26" height="17" viewBox="0 0 26 17"><rect width="26" height="17" rx="2" fill="#0690D4"/><text x="13" y="11.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" fill="#fff">AMEX</text></svg>
+                          <svg width="26" height="17" viewBox="0 0 26 17"><rect width="26" height="17" rx="2" fill="#fff"/><path d="M2 0h6.7v17H0V2a2 2 0 0 1 2-2Z" fill="#0E6FB8"/><path d="M8.7 0h8.6v17H8.7Z" fill="#D8232A"/><path d="M17.3 0H24a2 2 0 0 1 2 2v15h-8.7Z" fill="#3B9C3A"/><text x="13" y="11.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4" fill="#fff">JCB</text></svg>
+                        </span></span></label>
+                        <label class="stripe__f"><span>Expiry date</span>
+                          <span class="stripe__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="MM / YY" required></span></label>
+                        <label class="stripe__f"><span>Security code</span>
+                          <span class="stripe__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="CVC" required><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="2"/><path d="M1 5h20M12 11h1M15 11h1M18 11h.5"/></svg></span></label>
+                      </div>
+                      <label class="stripe__save"><input type="checkbox"><span>Save my information for faster checkout</span></label>
+                    </div>
+                  </div>
+                  <div class="stripe__row">
+                    <label class="stripe__t"><input type="radio" name="stripe-method" value="bank"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0 0 4v2h16V4L8 0ZM2 7h2v5H2V7Zm5 0h2v5H7V7Zm5 0h2v5h-2V7ZM0 13h16v2H0v-2Z"/></svg><span>Pay By Bank App</span></label>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <!-- ============ BANK TRANSFER PAYMENT: as staging ============ -->
+          <div class="paym" data-pay>
+            <label class="paym__t"><input type="radio" name="payment" value="banktransfer"><span>Bank Transfer Payment</span></label>
+            <div class="paym__body" data-pay-body hidden>
+                <dl class="cobank"><div><dt>Account name</dt><dd>[Company account name]</dd></div><div><dt>Bank name</dt><dd>[Bank name]</dd></div><div><dt>Sort code</dt><dd>[00-00-00]</dd></div><div><dt>Account number</dt><dd>[00000000]</dd></div><div><dt>Amount</dt><dd><span data-pay-amount>&pound;3,000.00</span></dd></div><div><dt>Reference</dt><dd><span data-pay-ref>[Order number]</span></dd></div></dl>
+                <h3 class="cobank__h">For payments from outside the UK</h3>
+                <dl class="cobank"><div><dt>IBAN</dt><dd>[IBAN]</dd></div><div><dt>BIC / SWIFT</dt><dd>[BIC]</dd></div></dl>
+            </div>
+          </div>
+
+                </div>
+                <span class="coerr" role="alert" hidden>Please enter your card details.</span>
+                <div class="crdlg__foot">
+                  <dl class="crdlg__due" aria-live="polite"><dt>Amount to pay</dt><dd data-pay-amount>&pound;3,000.00</dd></dl>
+                  <button class="btn btn--solid" type="submit" data-pay-go data-bank-label="Confirm bank transfer">Pay &pound;3,000.00</button>
+                </div>
+              </div>
+              <div class="crdlg__done" data-credit-done role="status" tabindex="-1" hidden>
+                <svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg>
+                <div><p class="crdlg__done-t">Payment submitted</p><p>Thank you. We will email you once your payment is confirmed.</p></div>
+              </div>
+            </form>
+          </dialog>
+
+          <dialog class="qmodal crdlg" id="request-credit" aria-labelledby="request-credit-t">
+            <form class="qmodal__form" novalidate>
+              <div class="qmodal__head">
+                <h2 class="qmodal__t" id="request-credit-t">Request credit</h2>
+                <button class="qmodal__x" type="button" data-credit-close aria-label="Close"><svg class="ic" width="18" height="18" aria-hidden="true"><use href="#i-close"/></svg></button>
+              </div>
+              <div class="crdlg__fields" data-credit-fields>
+                <div class="qfield">
+                  <label class="qfield__t" for="credit-amount">Credit amount required (&pound;)&nbsp;<b class="req" aria-hidden="true">*</b></label>
+                  <input type="number" id="credit-amount" name="credit-amount" min="1" step="0.01" inputmode="decimal" required aria-describedby="credit-amount-e credit-note">
+                  <span class="coerr" id="credit-amount-e" role="alert" hidden>Please enter the credit amount you need.</span>
+                </div>
+                <button class="btn btn--solid" type="submit">Submit request</button>
+              </div>
+              <div class="crdlg__done" data-credit-done role="status" tabindex="-1" hidden>
+                <svg class="ic" width="22" height="22" aria-hidden="true"><use href="#i-check"/></svg>
+                <div><p class="crdlg__done-t">Request submitted</p><p>We have received your credit request.</p></div>
+              </div>
+              <p class="crdlg__note" id="credit-note">We will review your request and email you to let you know if it is approved or rejected. If it is approved, your total credit will increase on this page.</p>
+            </form>
+          </dialog>
         </div>
       </div>
     </div>
@@ -1968,6 +2119,7 @@
 <script src="assets/js/a11y-v4.js?v=6"></script>
 <script src="assets/js/mega-v4.js?v=1"></script>
 <script src="assets/js/account-v4.js?v=3"></script>
+<script src="assets/js/credit-v4.js?v=4"></script>
 <!-- SPIN:START - generated by scripts/spin/build_spin.py; edit there -->
 <link rel="stylesheet" href="assets/css/spin-v4.css?v=13">
 

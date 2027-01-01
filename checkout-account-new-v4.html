@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style-v4.css?v=122">
 <link rel="stylesheet" href="assets/css/pdp-v4.css?v=72">
-<link rel="stylesheet" href="assets/css/checkout-v4.css?v=5">
+<link rel="stylesheet" href="assets/css/checkout-v4.css?v=12">
 </head>
 <body>
 
@@ -73,7 +73,7 @@
           <summary><span class="co__h" role="heading" aria-level="2">Apply Discount Code</span><svg class="ic" width="16" height="16" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
           <div class="codisc__row">
             <input type="text" name="discount" aria-label="Discount code" placeholder="Enter discount code">
-            <button class="btn btn--solid btn--sm" type="button">Apply Discount</button>
+            <button class="btn btn--solid btn--sm" type="button">Apply discount</button>
           </div>
         </details>
 
@@ -103,9 +103,18 @@
                       <span class="coerr" id="company-number-e" hidden>Please enter your company number.</span>
                     </div>
                     <div class="qfield">
+                      <label class="qfield__t" for="company-vat">Company VAT (if applicable)</label>
+                      <input type="text" id="company-vat" name="company-vat">
+                    </div>
+                    <div class="qfield">
                       <label class="qfield__t" for="accounts-email">Accounts email address&nbsp;<b class="req" aria-hidden="true">*</b></label>
                       <input type="email" id="accounts-email" name="accounts-email" required autocomplete="email" aria-describedby="accounts-email-e">
                       <span class="coerr" id="accounts-email-e" hidden>Please enter a valid email address.</span>
+                    </div>
+                    <div class="qfield">
+                      <label class="qfield__t" for="accounts-name">Accounts contact name&nbsp;<b class="req" aria-hidden="true">*</b></label>
+                      <input type="text" id="accounts-name" name="accounts-name" required autocomplete="name" aria-describedby="accounts-name-e">
+                      <span class="coerr" id="accounts-name-e" hidden>Please enter your accounts contact name.</span>
                     </div>
                     <div class="qfield">
                       <label class="qfield__t" for="accounts-phone">Accounts phone number&nbsp;<b class="req" aria-hidden="true">*</b></label>
@@ -114,6 +123,50 @@
                     </div>
                   </div>
                 </div>
+            </div>
+          </div>
+
+          <!-- ============ PAY BY CARD: as live ============ -->
+          <div class="paym" data-pay>
+            <label class="paym__t"><input type="radio" name="payment" value="stripe_payments"><span>Pay by Card</span></label>
+            <div class="paym__body" data-pay-body hidden>
+                <div class="stripe" data-stripe>
+                  <div class="stripe__row">
+                    <label class="stripe__t"><input type="radio" name="stripe-method" value="card" checked><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v1H0V4Zm0 3h16v5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V7Zm3 3v1.5h3V10H3Z"/></svg><span>Card</span></label>
+                    <div class="stripe__body" data-stripe-card>
+                      <div class="stripe__grid">
+                        <label class="stripe__f stripe__f--num"><span>Card number</span>
+                          <span class="stripe__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="1234 1234 1234 1234"><span class="stripe__brands" aria-hidden="true">
+                          <svg width="26" height="17" viewBox="0 0 26 17"><rect width="26" height="17" rx="2" fill="#00579F"/><text x="13" y="11.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="700" font-style="italic" fill="#fff">VISA</text></svg>
+                          <svg width="26" height="17" viewBox="0 0 26 17"><rect width="26" height="17" rx="2" fill="#252525"/><circle cx="10" cy="8.5" r="5" fill="#EB001B"/><circle cx="16" cy="8.5" r="5" fill="#F79E1B" fill-opacity=".9"/></svg>
+                          <svg width="26" height="17" viewBox="0 0 26 17"><rect width="26" height="17" rx="2" fill="#0690D4"/><text x="13" y="11.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" font-weight="700" fill="#fff">AMEX</text></svg>
+                          <svg width="26" height="17" viewBox="0 0 26 17"><rect width="26" height="17" rx="2" fill="#fff"/><path d="M2 0h6.7v17H0V2a2 2 0 0 1 2-2Z" fill="#0E6FB8"/><path d="M8.7 0h8.6v17H8.7Z" fill="#D8232A"/><path d="M17.3 0H24a2 2 0 0 1 2 2v15h-8.7Z" fill="#3B9C3A"/><text x="13" y="11.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="7.5" font-weight="700" letter-spacing="2.4" fill="#fff">JCB</text></svg>
+                        </span></span></label>
+                        <label class="stripe__f"><span>Expiry date</span>
+                          <span class="stripe__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="MM / YY"></span></label>
+                        <label class="stripe__f"><span>Security code</span>
+                          <span class="stripe__in"><input type="text" inputmode="numeric" autocomplete="off" placeholder="CVC"><svg width="22" height="16" viewBox="0 0 22 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="1" y="1" width="20" height="14" rx="2"/><path d="M1 5h20M12 11h1M15 11h1M18 11h.5"/></svg></span></label>
+                      </div>
+                      <label class="stripe__save"><input type="checkbox"><span>Save my information for faster checkout</span></label>
+                    </div>
+                  </div>
+                  <div class="stripe__row">
+                    <label class="stripe__t"><input type="radio" name="stripe-method" value="bank"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0 0 4v2h16V4L8 0ZM2 7h2v5H2V7Zm5 0h2v5H7V7Zm5 0h2v5h-2V7ZM0 13h16v2H0v-2Z"/></svg><span>Pay By Bank App</span></label>
+                  </div>
+                  <div class="stripe__row">
+                    <label class="stripe__t"><input type="radio" name="stripe-method" value="revolut"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect width="16" height="16" rx="2" fill="#191C1F"/><path d="M5.5 12.5v-9h3a2.4 2.4 0 0 1 0 4.8h-1l3 4.2" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Revolut Pay</span></label>
+                  </div>
+                </div>
+            </div>
+          </div>
+
+          <!-- ============ BANK TRANSFER PAYMENT: as staging ============ -->
+          <div class="paym" data-pay>
+            <label class="paym__t"><input type="radio" name="payment" value="banktransfer"><span>Bank Transfer Payment</span></label>
+            <div class="paym__body" data-pay-body hidden>
+                <dl class="cobank"><div><dt>Account name</dt><dd>[Company account name]</dd></div><div><dt>Bank name</dt><dd>[Bank name]</dd></div><div><dt>Sort code</dt><dd>[00-00-00]</dd></div><div><dt>Account number</dt><dd>[00000000]</dd></div><div><dt>Amount</dt><dd>[Amount due]</dd></div><div><dt>Reference</dt><dd>[Order number]</dd></div></dl>
+                <h3 class="cobank__h">For payments from outside the UK</h3>
+                <dl class="cobank"><div><dt>IBAN</dt><dd>[IBAN]</dd></div><div><dt>BIC / SWIFT</dt><dd>[BIC]</dd></div></dl>
             </div>
           </div>
 
@@ -135,7 +188,7 @@
 
                   <h3 class="cosub">Confirm Order</h3>
                   <label class="cocheck"><input type="checkbox" name="newsletter"><span>Yes please I'd like to hear about offers and services</span></label>
-                  <div class="cogo"><button class="btn btn--solid" type="submit">Place Order</button></div>
+                  <div class="cogo"><button class="btn btn--solid" type="submit">Place order</button></div>
                   <div class="cohold" data-order-hold role="status" tabindex="-1" hidden>
                     <svg class="ic" width="20" height="20" aria-hidden="true"><use href="#i-eye"/></svg>
                     <div>
@@ -330,6 +383,6 @@
   </div>
 </footer>
 
-<script src="assets/js/checkout-v4.js?v=3"></script>
+<script src="assets/js/checkout-v4.js?v=7"></script>
 </body>
 </html>
